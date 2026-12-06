@@ -1,10 +1,12 @@
 // The two tools the agent calls (start_session, dismiss_task) and the card's clicks, on top of the Sessions state machine.
 // A started session is a sibling agent in the caller's workspace, same provider, model, mode and thinking level.
-import type { PaseoApi } from "@getpaseo/client";
+import type { PluginHandlerContext } from "@getpaseo/plugin/server";
 import type { McpToolResult } from "./mcp.ts";
 import { Registro } from "./registro.ts";
 import { type Choice, Sessions, type Task } from "./sesiones.ts";
 import { result } from "./textos.ts";
+
+type PaseoApi = PluginHandlerContext["paseo"];
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 const brief = (prompt: string, background: string) => (background ? `${prompt}\n\nContexto:\n${background}` : prompt);
