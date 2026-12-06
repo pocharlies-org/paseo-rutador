@@ -2,9 +2,11 @@ import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { homedir } from "node:os";
-import type { PaseoApi } from "@getpaseo/client";
+import type { PluginHandlerContext } from "@getpaseo/plugin/server";
 import { z } from "zod";
 import type { McpToolResult } from "./mcp.ts";
+
+type PaseoApi = PluginHandlerContext["paseo"];
 
 const uuid = z.string().uuid();
 const entry = z.object({

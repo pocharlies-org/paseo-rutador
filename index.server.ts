@@ -1,5 +1,5 @@
-import type { PaseoApi } from "@getpaseo/client";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+// The server runtime boundary forbids importing @getpaseo/client (a git install has no devDependencies): the API type comes from the SDK.
+import type { PluginHandlerContext, PluginServerContext } from "@getpaseo/plugin/server";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { empezar, estado, modelos, responder, SERVER, TOOL_PREFIX } from "./shared/contract.ts";
@@ -8,6 +8,8 @@ import { Coordinaciones, coordinationInput } from "./server/coordinaciones.ts";
 import { z } from "zod";
 import { startMcpServer } from "./server/mcp.ts";
 import { DISMISS_DESCRIPTION, DISMISS_SCHEMA, INSTRUCTIONS, START_DESCRIPTION, START_SCHEMA } from "./server/textos.ts";
+
+type PaseoApi = PluginHandlerContext["paseo"];
 
 // Claude Desktop's way of offering sessions, in Paseo: every Claude session gets this plugin's own MCP server (`rutador`)
 // when it opens — created or resumed — with `start_session`, `dismiss_task` and `coordinate_session`, and Desktop's "Starting
